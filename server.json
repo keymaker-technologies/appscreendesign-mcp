@@ -1,0 +1,17 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-09-29/server.schema.json",
+  "name": "io.github.keymaker-technologies/appscreendesign",
+  "description": "Create, edit and render App Store and Google Play screenshots from an AI agent: 3D template studio, 19 store export families, 50 locales, OAuth-protected remote MCP.",
+  "version": "1.0.0",
+  "websiteUrl": "https://appscreendesign.com/app-store-screenshot-mcp/",
+  "repository": {
+    "url": "https://github.com/keymaker-technologies/appscreendesign-mcp",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://appscreendesign.com/mcp"
+    }
+  ]
+}

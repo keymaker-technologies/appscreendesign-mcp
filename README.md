@@ -1,0 +1,81 @@
+# AppScreenDesign MCP
+
+Remote MCP server for **[AppScreenDesign](https://appscreendesign.com)** — a 3D App Store and Google
+Play screenshot studio. The server lets an AI agent create a project, pick a template, edit panels,
+upload assets, preview the result, and render final store exports — on the same project you can open
+in the browser afterwards.
+
+- **Endpoint:** `https://appscreendesign.com/mcp`
+- **Transport:** Streamable HTTP
+- **Auth:** OAuth 2.1 + PKCE (S256), scopes approved at connect time
+- **Hosted by:** Keymaker Technologies LLC. No binary to install; the server runs with the product.
+
+## Connect
+
+### Claude Code
+
+```bash
+claude mcp add --transport http appscreendesign https://appscreendesign.com/mcp
+```
+
+### Cursor / other OAuth-capable clients
+
+Add a remote MCP server with the URL `https://appscreendesign.com/mcp` and complete the browser
+authorization flow. Example configuration: [`examples/cursor.json`](examples/cursor.json).
+
+### API-key route (local REST or CLI agents)
+
+Remote MCP uses OAuth. Scoped API keys remain available for local scripts and REST clients where a
+browser flow is impractical. The official agent skill bundle ships a `SKILL.md` with the same
+workflow:
+
+- <https://appscreendesign.com/downloads/appscreendesign-agent/SKILL.md>
+- <https://appscreendesign.com/downloads/appscreendesign-agent.zip>
+
+## What the action surface covers
+
+| Capability | Detail |
+|---|---|
+| Access & discovery | `get_access` reports the scopes and projects the token or session can touch; template listing feeds the next step |
+| Project work | Create or open a project, then read and edit panels |
+| Assets | `prepare_upload` for clients that can send binary HTTP uploads; `upload_asset` for host attachment references, whose persisted key is bound with `assign_asset_slot` |
+| Localization | Per-locale copy, captures and layout overrides across the store locale set |
+| Preview | `preview_panel` for rendered panel previews before anything is exported |
+| Validation | `get_project` returns missing inputs and revisions so an agent can reconcile without guessing |
+| Export | Final store PNG/ZIP renders in the target store families |
+
+Every response carries stable IDs and revision numbers. Agents are expected to reread a project
+after editing rather than assuming their local copy is current.
+
+## A loop that works
+
+1. **Inspect** — read access, list templates, open the project.
+2. **Edit** — set panel copy, bind assets, adjust per-locale overrides.
+3. **Preview** — render panels, resolve missing images and copy.
+4. **Export** — produce the store set, then open the same project in the browser to approve it.
+
+Agents are good at repetitive first passes and 50-locale fills. A human still looks at the result
+before it goes to a store listing.
+
+## Pricing
+
+The MCP server itself adds **$0 markup on AI tokens** — you pay your own model provider. Calling the
+server is available on the free plan for testing; watermark-free exports, the full action surface and
+the 1,000 renders/month quota need Pro ($69/year). See [pricing](https://appscreendesign.com/pricing/).
+
+## Registry
+
+This repository carries the MCP registry manifest at [`server.json`](server.json). Server name:
+`io.github.keymaker-technologies/appscreendesign`.
+
+## License
+
+The documentation and configuration samples in this repository are MIT licensed. AppScreenDesign
+itself is a commercial product; the MCP server is a hosted service, not redistributable code.
+
+## Links
+
+- Product: <https://appscreendesign.com>
+- MCP guide: <https://appscreendesign.com/app-store-screenshot-mcp/>
+- Free tools (size checker, alpha remover, Play banner maker): <https://appscreendesign.com/tools/>
+- LLM reference: <https://appscreendesign.com/llms-full.txt>
