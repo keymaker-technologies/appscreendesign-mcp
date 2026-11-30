@@ -1,5 +1,7 @@
 # AppScreenDesign MCP
 
+[![AppScreenDesign MCP connector](https://glama.ai/mcp/connectors/io.github.keymaker-technologies/appscreendesign/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.keymaker-technologies/appscreendesign)
+
 Remote MCP server for **[AppScreenDesign](https://appscreendesign.com)** — a 3D App Store and Google
 Play screenshot studio. The server lets an AI agent create a project, pick a template, edit panels,
 upload assets, preview the result, and render final store exports — on the same project you can open
