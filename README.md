@@ -35,6 +35,22 @@ workflow:
 - <https://appscreendesign.com/downloads/appscreendesign-agent/SKILL.md>
 - <https://appscreendesign.com/downloads/appscreendesign-agent.zip>
 
+## Scene authoring, not a caption bridge
+
+Some screenshot tools expose MCP for uploads and captions only. Here the agent edits the design document itself:
+
+| What the agent changes | Tool |
+|---|---|
+| Any layer: position, size, rotation, opacity, colour, type-specific props | `set_layer` |
+| Bulk geometry across several layers | `transform_layers` |
+| Background: solid, gradient, image, or stacked 3D background layers | `set_background`, `set_background_layers` |
+| 3D studio: camera, device pose, lighting, floor, shadows | `set_studio` |
+| Character-range text formatting inside one caption | `format_text_range` |
+| Panoramic carousels: connect panels, span one image across a seam | `connect_panels`, shared-image writes |
+| Compare candidate compositions before committing | `compare_templates`, `get_candidates`, `preview_candidates` |
+
+Every scene write carries `expectedRevision`, so an agent cannot overwrite a newer browser edit.
+
 ## What the action surface covers
 
 | Capability | Detail |
