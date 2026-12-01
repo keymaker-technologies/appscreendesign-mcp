@@ -1,14 +1,21 @@
 {
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
-  "name": "io.github.keymaker-technologies/appscreendesign",
-  "title": "AppScreenDesign",
-  "description": "Create and render App Store and Google Play screenshots from an AI agent.",
+  "name": "com.appscreendesign/studio",
+  "title": "AppScreenDesign 3D Screenshot Studio",
+  "description": "3D App Store & Google Play screenshot studio with 280+ templates and 50 locales via Remote MCP.",
   "version": "1.0.0",
   "websiteUrl": "https://appscreendesign.com/app-store-screenshot-mcp/",
   "repository": {
     "url": "https://github.com/keymaker-technologies/appscreendesign-mcp",
     "source": "github"
   },
+  "icons": [
+    {
+      "src": "https://appscreendesign.com/brand-mark.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

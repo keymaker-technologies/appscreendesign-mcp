@@ -1,28 +1,42 @@
-name: Publish to MCP Registry
+name: MCP Registry
+
+# One canonical registry entry: com.appscreendesign/studio. That name lives in the `com.` DNS namespace,
+# so it is published from a maintainer machine with `mcp-publisher login dns --domain appscreendesign.com`;
+# a GitHub OIDC token cannot publish into it. This workflow therefore does not publish on tags any more -
+# the old tag-triggered publish is what created a second entry (io.github.keymaker-technologies/appscreendesign)
+# for the same endpoint, and Glama lists both.
+#
+# Run it with: Actions -> "MCP Registry" -> Run workflow -> task: retire-duplicate
 
 on:
-  push:
-    tags: ["v*"]
   workflow_dispatch:
+    inputs:
+      task:
+        description: "retire-duplicate deletes io.github.keymaker-technologies/appscreendesign"
+        type: choice
+        options:
+          - retire-duplicate
+        default: retire-duplicate
 
 jobs:
-  publish:
+  retire-duplicate:
     runs-on: ubuntu-latest
     permissions:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v4
-
       - name: Install mcp-publisher
         run: |
           curl -L "https://github.com/modelcontextprotocol/registry/releases/latest/download/mcp-publisher_$(uname -s | tr '[:upper:]' '[:lower:]')_$(uname -m | sed 's/x86_64/amd64/;s/aarch64/arm64/').tar.gz" | tar xz mcp-publisher
 
-      - name: Validate server.json
-        run: ./mcp-publisher validate
-
       - name: Authenticate (GitHub OIDC)
         run: ./mcp-publisher login github-oidc
 
-      - name: Publish
-        run: ./mcp-publisher publish
+      - name: Delete the duplicate entry
+        run: |
+          printf 'y\n' | ./mcp-publisher status --status deleted --all-versions \
+            --message "Duplicate of com.appscreendesign/studio (same endpoint https://appscreendesign.com/mcp)" \
+            io.github.keymaker-technologies/appscreendesign
+
+      - name: Show remaining registry entries
+        run: curl -s "https://registry.modelcontextprotocol.io/v0/servers?search=appscreendesign" | head -c 2000
