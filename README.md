@@ -1,6 +1,7 @@
 # AppScreenDesign MCP
 
-[![AppScreenDesign MCP connector](https://glama.ai/mcp/connectors/io.github.keymaker-technologies/appscreendesign/badges/score.svg)](https://glama.ai/mcp/connectors/io.github.keymaker-technologies/appscreendesign)
+[![AppScreenDesign MCP connector](https://glama.ai/mcp/connectors/com.appscreendesign/studio/badges/score.svg)](https://glama.ai/mcp/connectors/com.appscreendesign/studio)
+[![AppScreenDesign is approved on SaaSHub](https://cdn-b.saashub.com/img/badges/approved-color.png?v=1)](https://www.saashub.com/appscreendesign)
 
 Remote MCP server for **[AppScreenDesign](https://appscreendesign.com)** — a 3D App Store and Google
 Play screenshot studio. The server lets an AI agent create a project, pick a template, edit panels,
@@ -68,7 +69,10 @@ the 1,000 renders/month quota need Pro ($69/year). See [pricing](https://appscre
 ## Registry
 
 This repository carries the MCP registry manifest at [`server.json`](server.json). Server name:
-`io.github.keymaker-technologies/appscreendesign`.
+`com.appscreendesign/studio` — the canonical entry, published into the `com.appscreendesign` DNS namespace
+with `mcp-publisher login dns --domain appscreendesign.com`. The earlier
+`io.github.keymaker-technologies/appscreendesign` entry pointed at the same endpoint and was retired as a
+duplicate.
 
 ## License
 
