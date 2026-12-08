@@ -1,0 +1,21 @@
+{
+  "name": "appscreendesign",
+  "displayName": "AppScreenDesign Screenshots",
+  "version": "1.0.0",
+  "description": "Create editable 3D App Store and Google Play screenshot sets over MCP: templates, 3D device positioning, headline layers, 50 locales, exact store-size exports.",
+  "author": {
+    "name": "Keymaker Technologies LLC",
+    "url": "https://appscreendesign.com"
+  },
+  "homepage": "https://appscreendesign.com/app-store-screenshot-mcp/",
+  "repository": "https://github.com/keymaker-technologies/appscreendesign-mcp",
+  "license": "MIT",
+  "keywords": [
+    "app-store",
+    "google-play",
+    "screenshots",
+    "aso",
+    "3d",
+    "localization"
+  ]
+}

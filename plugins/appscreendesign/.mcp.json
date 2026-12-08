@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "appscreendesign": {
+      "type": "http",
+      "url": "https://appscreendesign.com/mcp"
+    }
+  }
+}

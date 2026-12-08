@@ -21,6 +21,18 @@ in the browser afterwards.
 claude mcp add --transport http appscreendesign https://appscreendesign.com/mcp
 ```
 
+### Claude Code plugin (adds the screenshot skill)
+
+```bash
+/plugin marketplace add keymaker-technologies/appscreendesign-mcp
+/plugin install appscreendesign@appscreendesign
+```
+
+The plugin bundles the connector plus [`app-store-screenshots`](plugins/appscreendesign/skills/app-store-screenshots/SKILL.md),
+which carries the workflow rules and the failure modes agents actually hit — panel writes that replace
+another device tab, draft-preview warnings, template sample copy that must be reviewed with the user
+before it ships.
+
 ### Cursor / other OAuth-capable clients
 
 Add a remote MCP server with the URL `https://appscreendesign.com/mcp` and complete the browser

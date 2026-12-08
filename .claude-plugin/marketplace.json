@@ -1,0 +1,35 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "appscreendesign",
+  "owner": {
+    "name": "Keymaker Technologies LLC",
+    "url": "https://appscreendesign.com"
+  },
+  "metadata": {
+    "description": "AppScreenDesign plugin marketplace: editable 3D App Store & Google Play screenshots from Claude Code, Codex, Cursor and any MCP client.",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "appscreendesign",
+      "source": "./plugins/appscreendesign",
+      "description": "Build, edit, localize and export editable App Store & Google Play screenshot sets through the AppScreenDesign Remote MCP server. Every screen stays a real 3D/2D scene, never flat AI pixels.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Keymaker Technologies LLC",
+        "url": "https://appscreendesign.com"
+      },
+      "category": "design",
+      "homepage": "https://appscreendesign.com/app-store-screenshot-mcp/",
+      "keywords": [
+        "app-store",
+        "google-play",
+        "screenshots",
+        "aso",
+        "3d",
+        "localization",
+        "mcp"
+      ]
+    }
+  ]
+}
